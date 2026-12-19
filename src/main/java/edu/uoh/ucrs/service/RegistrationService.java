@@ -5,7 +5,7 @@ import edu.uoh.ucrs.model.Student;
 import edu.uoh.ucrs.repository.DataRepository;
 
 public class RegistrationService {
-    private static final int MAX_CREDITS = 18;
+    private static final int MAX_CREDITS = 20;
 
     private final DataRepository repository;
 
