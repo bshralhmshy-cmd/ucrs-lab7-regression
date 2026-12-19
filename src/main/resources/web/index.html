@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>UCRS Login</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<div class="app-shell">
+    <header class="topbar">
+        <div>
+            <div class="brand">UCRS</div>
+            <div class="brand-subtitle">University Course Registration System</div>
+        </div>
+        <div class="version-badge">v1.1.1 · Lab 7</div>
+    </header>
+
+    <main>
+        <section id="loginView" class="auth-layout" aria-label="Student login">
+            <div class="intro-panel">
+                <p class="eyebrow">Software Testing Laboratory</p>
+                <h1>Student Course Registration</h1>
+                <p class="lead">UCRS v1.1 adds course waitlisting while preserving all existing registration behavior.</p>
+                <div class="info-card">
+                    <strong>Lab environment</strong>
+                    <span>Data are stored in memory and return to the baseline when the server restarts.</span>
+                </div>
+            </div>
+
+            <div class="card login-card">
+                <h2>Student Login</h2>
+                <p class="muted">Enter your UCRS credentials.</p>
+
+                <form id="loginForm" novalidate>
+                    <label for="studentId">Student ID</label>
+                    <input id="studentId" name="studentId" type="text" autocomplete="username"
+                           placeholder="e.g., S1004">
+
+                    <label for="password">Password</label>
+                    <input id="password" name="password" type="password" autocomplete="current-password"
+                           placeholder="Enter password">
+
+                    <button id="loginButton" class="primary-button" type="submit">Login</button>
+                </form>
+
+                <div id="loginMessage" class="message" role="status" aria-live="polite"></div>
+            </div>
+        </section>
+
+        <section id="appView" class="hidden" aria-label="Student dashboard">
+            <div class="dashboard-header card">
+                <div>
+                    <p class="eyebrow">Authenticated Student</p>
+                    <h1 id="welcomeMessage">Welcome</h1>
+                </div>
+                <div class="credit-box">
+                    <span>Registered Credits</span>
+                    <strong id="creditValue">0</strong>
+                    <small>Maximum: 18</small>
+                </div>
+            </div>
+
+            <nav class="actions" aria-label="UCRS actions">
+                <button id="dashboardButton" class="secondary-button" type="button">Dashboard</button>
+                <button id="viewCoursesButton" class="secondary-button" type="button">View Courses</button>
+                <button id="myRegistrationButton" class="secondary-button" type="button">My Registration</button>
+                <button id="logoutButton" class="danger-button" type="button">Logout</button>
+            </nav>
+
+            <div id="globalMessage" class="message" role="status" aria-live="polite"></div>
+
+            <section id="dashboardPanel" class="card content-panel">
+                <h2>Dashboard</h2>
+                <p>Use the controls above to view courses, register, drop a course, or inspect your registration.</p>
+                <div class="summary-grid">
+                    <div class="summary-item">
+                        <span>Student</span>
+                        <strong id="dashboardStudentId">—</strong>
+                    </div>
+                    <div class="summary-item">
+                        <span>Current Credits</span>
+                        <strong id="dashboardCredits">—</strong>
+                    </div>
+                    <div class="summary-item">
+                        <span>Registered Courses</span>
+                        <strong id="dashboardCourseCount">—</strong>
+                    </div>
+                    <div class="summary-item">
+                        <span>Waitlisted Courses</span>
+                        <strong id="dashboardWaitlistCount">—</strong>
+                    </div>
+                </div>
+            </section>
+
+            <section id="coursesPanel" class="card content-panel hidden">
+                <div class="panel-heading">
+                    <div>
+                        <h2>Available Courses</h2>
+                        <p class="muted">Registration rules are enforced by the UCRS service layer.</p>
+                    </div>
+                    <button id="refreshCoursesButton" class="text-button" type="button">Refresh</button>
+                </div>
+
+                <div id="registrationMessage" class="message" role="status" aria-live="polite"></div>
+
+                <div class="table-wrap">
+                    <table id="courseTable">
+                        <thead>
+                        <tr>
+                            <th>Course</th>
+                            <th>Name</th>
+                            <th>Credits</th>
+                            <th>Prerequisite</th>
+                            <th>Seats</th>
+                            <th>Action</th>
+                        </tr>
+                        </thead>
+                        <tbody id="courseTableBody"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section id="registrationPanel" class="card content-panel hidden">
+                <h2>My Registration</h2>
+                <div id="dropMessage" class="message" role="status" aria-live="polite"></div>
+                <div id="registrationEmpty" class="empty-state">No courses registered in this lab session.</div>
+                <div class="table-wrap">
+                    <table id="registrationTable" class="hidden">
+                        <thead>
+                        <tr>
+                            <th>Course</th>
+                            <th>Name</th>
+                            <th>Credits</th>
+                            <th>Action</th>
+                        </tr>
+                        </thead>
+                        <tbody id="registrationTableBody"></tbody>
+                    </table>
+                </div>
+
+                <h3>My Waitlist</h3>
+                <div id="waitlistEmpty" class="empty-state">No courses on the waitlist.</div>
+                <div class="table-wrap">
+                    <table id="waitlistTable" class="hidden">
+                        <thead>
+                        <tr>
+                            <th>Course</th>
+                            <th>Name</th>
+                            <th>Credits</th>
+                            <th>Seats</th>
+                        </tr>
+                        </thead>
+                        <tbody id="waitlistTableBody"></tbody>
+                    </table>
+                </div>
+            </section>
+        </section>
+    </main>
+
+    <footer>
+        UCRS v1.1.1 · Controlled teaching build for SWE415 Laboratory 7
+    </footer>
+</div>
+<script src="/app.js"></script>
+</body>
+</html>
